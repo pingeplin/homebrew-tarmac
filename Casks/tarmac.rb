@@ -14,8 +14,8 @@
 cask "tarmac" do
   arch arm: "arm64"
 
-  version "0.28.1"
-  sha256 "5b14f32c1303320a0d9117b930d3eb793a1f564618993e7702720bccfbaf19ac"
+  version "0.29.0"
+  sha256 "915f7339b397d03c3bd41a1570d830962db99c738f9ee2cfb38f8d3a6d8b2e63"
 
   url "https://github.com/pingeplin/tarmac/releases/download/v#{version}/Tarmac-#{version}.dmg"
   name "Tarmac"
@@ -27,6 +27,7 @@ cask "tarmac" do
     strategy :github_latest
   end
 
+  auto_updates true
   depends_on arch: :arm64
   # Tahoe (26), not Sonoma: doc/HTML cards freeze their layout with CSS `zoom`,
   # which older field WebKit no-ops entirely — cards would render at 1/K size.
@@ -35,10 +36,9 @@ cask "tarmac" do
   depends_on macos: :tahoe
 
   app "Tarmac.app"
-  # The standalone CLI shipped at the .dmg root (NOT a path inside the
-  # bundle — in-bundle symlink targets can need a shim). Symlinked onto PATH so
-  # `tarmac open` works from any shell.
-  binary "tarmac"
+  # Inside the bundle, so the CLI on PATH changes with the app when the app
+  # updates itself.
+  binary "#{appdir}/Tarmac.app/Contents/MacOS/tarmac"
 
   zap trash: [
     "~/Library/Application Support/tarmac",
